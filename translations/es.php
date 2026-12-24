@@ -261,4 +261,13 @@ $_MODULE['<{cffootballbypass}prestashop>cffootballbypass_01a84885573f99318281225
 $_MODULE['<{cffootballbypass}prestashop>cffootballbypass_b3472dae07696cde33fa13097b0a4d8c'] = 'Entorno local detectado';
 $_MODULE['<{cffootballbypass}prestashop>cffootballbypass_5dd5548e0b3d3d5e2c06c5a4f5740e5a'] = 'El dominio %s es local. Instala en un sitio de producción con un dominio real.';
 $_MODULE['<{cffootballbypass}prestashop>cffootballbypass_53835188add851a29e33c6ed2fc410d4'] = 'El dominio %s es local. Instala en un sitio de producción con un dominio real.';
-
+$_MODULE['<{cffootballbypass}prestashop>cffootballbypass_7aa40bbc561707092531a6263bde124c'] = 'Actualizado a la versión %s';
+$_MODULE['<{cffootballbypass}prestashop>cffootballbypass_8fb817b492ee468b891facd5352b017a'] = 'La versión nueva está copiada pero la actualización no terminó. Ve al gestor de módulos y pulsa «Actualizar».';
+$_MODULE['<{cffootballbypass}prestashop>cffootballbypass_cf4023ceb36ced6281d727bde214264f'] = 'Tu cuenta de empleado no puede instalar módulos.';
+$_MODULE['<{cffootballbypass}prestashop>cffootballbypass_6c73a17a4a4d172823c4452874590707'] = 'No hay ninguna versión nueva que instalar.';
+$_MODULE['<{cffootballbypass}prestashop>cffootballbypass_8aa36fbc8808fbf8b89b20ec1a816ae6'] = 'No se pudo descargar la versión nueva. Prueba más tarde.';
+$_MODULE['<{cffootballbypass}prestashop>cffootballbypass_95dcb3e774de9468f8832eaaba0f67bc'] = 'El archivo descargado no es el original, así que no se ha cambiado nada.';
+$_MODULE['<{cffootballbypass}prestashop>cffootballbypass_ba34420af08be8f36f43a46a5b44defc'] = 'El servidor no deja escribir en la carpeta del módulo. Descarga el ZIP y súbelo a mano.';
+$_MODULE['<{cffootballbypass}prestashop>cffootballbypass_8064e1cb2b3fbf79c4b825bee3c91ef1'] = 'Ya está la versión %1$s. Tienes la %2$s.';
+$_MODULE['<{cffootballbypass}prestashop>cffootballbypass_dd9d28bfefd68e9dd263dcac9a515831'] = 'Actualizar ahora';
+$_MODULE['<{cffootballbypass}prestashop>cffootballbypass_f22c6a5299272fb2676f3a10381289fa'] = 'Ver novedades';

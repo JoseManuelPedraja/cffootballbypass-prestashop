@@ -11,6 +11,10 @@
 
 PrestaShop 8 and 9 module that automatically toggles Cloudflare DNS proxy during La Liga IP blocks. When the feed at [hayahora.futbol](https://hayahora.futbol/) detects active blocking, the module switches selected DNS records to **DNS Only** so your store stays reachable, then restores **Proxied** mode once the block lifts.
 
+## What's new in v2.2.0
+
+- **One-click updates**: a notice on the dashboard and in the module, and an "Update now" button that downloads the release, checks its SHA-256 and installs it
+
 ## What's new in v2.1.1
 
 - **PrestaShop 9** — the operation panel works again (it used a function PrestaShop 9 removed)

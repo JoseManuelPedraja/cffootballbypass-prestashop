@@ -20,14 +20,14 @@ class CfFootballBypass extends Module
 {
     const FEED_URL = 'https://hayahora.futbol/estado/data.json';
     const FRESH_WINDOW = 900;
-    const GITHUB_REPO = 'SurMod/cffootballbypass';
+    const GITHUB_REPO = 'JoseManuelPedraja/cffootballbypass-prestashop';
     const UPDATE_CHECK_INTERVAL = 86400;
 
     public function __construct()
     {
         $this->name = 'cffootballbypass';
         $this->tab = 'administration';
-        $this->version = '2.1.0';
+        $this->version = '2.1.1';
         $this->author = 'Jose Manuel Pedraja';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = [
@@ -239,7 +239,7 @@ class CfFootballBypass extends Module
                         'type' => 'password',
                         'label' => $this->l('API Key / Token'),
                         'name' => 'CFB_CLOUDFLARE_API_KEY',
-                        'desc' => $this->l('Global API Key or Bearer Token. Never shown in logs.'),
+                        'desc' => $this->l('Global API Key or Bearer Token. Never shown in logs. Leave it empty to keep the saved one.'),
                     ],
                     [
                         'type' => 'text',
@@ -438,7 +438,11 @@ class CfFootballBypass extends Module
         }
         $s['auth_type'] = $authType;
         $s['cloudflare_email'] = trim(Tools::getValue('CFB_CLOUDFLARE_EMAIL', ''));
-        $s['cloudflare_api_key'] = trim(Tools::getValue('CFB_CLOUDFLARE_API_KEY', ''));
+        // The form never prints the saved key: empty means keep it
+        $apiKey = trim(Tools::getValue('CFB_CLOUDFLARE_API_KEY', ''));
+        if ($apiKey !== '') {
+            $s['cloudflare_api_key'] = $apiKey;
+        }
         $s['cloudflare_zone_id'] = trim(Tools::getValue('CFB_CLOUDFLARE_ZONE_ID', ''));
         $s['cloudflare_account_id'] = trim(Tools::getValue('CFB_CLOUDFLARE_ACCOUNT_ID', ''));
         $s['force_proxy_off_override'] = (int) Tools::getValue('CFB_FORCE_PROXY_OFF_OVERRIDE', 0);
@@ -800,6 +804,15 @@ class CfFootballBypass extends Module
         $calc = $this->computeStatusesFromJson();
         $general = $calc['general'];
         $domain = $calc['domain'];
+        if (!empty($calc['error'])) {
+            // Without data nothing is changed: a block could still be active
+            $settings['last_check'] = date('Y-m-d H:i:s');
+            $this->saveSettings($settings);
+            $this->logEvent('cron', 'Feed not available, nothing changed', [
+                'bypass_active' => $settings['bypass_active'],
+            ]);
+            return;
+        }
         $blockedDomainIps = $calc['blocked_domain_ips'] ?? [];
         $storedBlocked = $this->getJsonArray($settings['bypass_blocked_ips']);
         $nowTs = time();
@@ -817,7 +830,9 @@ class CfFootballBypass extends Module
         }
 
         if (!$shouldDisable && $prevActive) {
-            $stillWaiting = array_intersect($storedBlocked, $blockedDomainIps);
+            // With the proxy off the domain no longer resolves to Cloudflare, so the
+            // IPs it had before are looked up in the feed itself
+            $stillWaiting = array_intersect($storedBlocked, $calc['blocked_ips'] ?? []);
             if (!empty($stillWaiting)) {
                 $shouldDisable = true;
                 $reason = 'waiting_previous_ips';
@@ -855,7 +870,7 @@ class CfFootballBypass extends Module
                 $settings['bypass_last_change'] = $nowTs;
             }
             $settings['bypass_active'] = 1;
-            $settings['bypass_blocked_ips'] = json_encode(!empty($blockedDomainIps) ? $blockedDomainIps : $storedBlocked);
+            $settings['bypass_blocked_ips'] = json_encode(array_values(array_unique(array_merge($prevActive ? $storedBlocked : [], $blockedDomainIps))));
         } else {
             if ($prevActive) {
                 $settings['bypass_last_change'] = $nowTs;
@@ -864,6 +879,8 @@ class CfFootballBypass extends Module
             $settings['bypass_blocked_ips'] = '[]';
         }
 
+        // Already saved above with the fresh records
+        unset($settings['dns_records_cache'], $settings['dns_cache_last_sync']);
         $this->saveSettings($settings);
 
         $newActive = !empty($settings['bypass_active']);
@@ -890,7 +907,7 @@ class CfFootballBypass extends Module
             return [
                 'general' => 'NO', 'domain' => 'NO', 'fresh' => false,
                 'domain_ips' => [], 'blocked_domain_ips' => [], 'last_update' => '',
-                'isps_blocked' => [], 'min_isps' => 2,
+                'isps_blocked' => [], 'min_isps' => 2, 'blocked_ips' => [], 'error' => true,
             ];
         }
 
@@ -900,12 +917,8 @@ class CfFootballBypass extends Module
         $s = $this->getSettings();
         $minIsps = max(1, (int) ($s['min_isps_blocked'] ?? 2));
 
-        $blockedIpCount = 0;
-        foreach ($map as $blocked) {
-            if ($blocked === true) {
-                ++$blockedIpCount;
-            }
-        }
+        $blockedIps = array_keys($map, true, true);
+        $blockedIpCount = count($blockedIps);
 
         if ($blockedIpCount > 0 && empty($ispsBlocked)) {
             $generalBlocked = true;
@@ -929,6 +942,7 @@ class CfFootballBypass extends Module
             'fresh' => $data['fresh'] ?? false,
             'domain_ips' => $resolvedIps,
             'blocked_domain_ips' => $blockedDomainIps,
+            'blocked_ips' => $blockedIps,
             'last_update' => $lastUpdateStr,
             'isps_blocked' => $ispsBlocked,
             'min_isps' => $minIsps,
@@ -981,7 +995,6 @@ class CfFootballBypass extends Module
             $remoteBody = curl_exec($ch);
             $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
             $curlErr = curl_error($ch);
-            curl_close($ch);
 
             if ($httpCode === 200 && $remoteBody) {
                 $tmp = json_decode($remoteBody, true);
@@ -1616,7 +1629,6 @@ class CfFootballBypass extends Module
         $response = curl_exec($ch);
         $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $error = curl_error($ch);
-        curl_close($ch);
 
         if ($response === false) {
             return ['success' => false, '_error' => $error, '_http' => $httpCode];
@@ -1655,7 +1667,6 @@ class CfFootballBypass extends Module
         ]);
         $body = curl_exec($ch);
         $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
 
         $result = ['checked_at' => time(), 'version' => null, 'zip_url' => '', 'html_url' => ''];
 
@@ -1702,21 +1713,19 @@ class CfFootballBypass extends Module
     public function generateAjaxToken()
     {
         $secret = Configuration::get('CFB_LOG_SECRET');
-        return Tools::encrypt($this->name . $secret . date('Ymd'));
+        return hash_hmac('sha256', $this->name . date('Ymd'), (string) $secret . _COOKIE_KEY_);
     }
 
     public function verifyAjaxToken($token)
     {
-        $secret = Configuration::get('CFB_LOG_SECRET');
-        $expected = Tools::encrypt($this->name . $secret . date('Ymd'));
-        return hash_equals($expected, $token);
+        return is_string($token) && hash_equals($this->generateAjaxToken(), $token);
     }
 
     public function getSiteDomain()
     {
         $shopUrl = Tools::getShopDomainSsl(false);
         if ($shopUrl) {
-            return $shopUrl;
+            return preg_replace('/:\d+$/', '', $shopUrl);
         }
         return isset($_SERVER['HTTP_HOST']) ? preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST']) : '';
     }
@@ -1802,7 +1811,6 @@ class CfFootballBypass extends Module
             ]);
             $resp = curl_exec($ch);
             $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-            curl_close($ch);
             if ($code === 200 && $resp) {
                 $ip = trim($resp);
                 if (filter_var($ip, FILTER_VALIDATE_IP) && !in_array($ip, $ips, true)) {

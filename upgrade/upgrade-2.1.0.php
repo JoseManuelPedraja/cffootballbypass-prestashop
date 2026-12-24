@@ -14,7 +14,7 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
-function upgrade_module_2_0_0($module)
+function upgrade_module_2_1_0($module)
 {
     $newDefaults = [
         'CFB_CLOUDFLARE_ACCOUNT_ID' => '',
@@ -70,7 +70,7 @@ function upgrade_module_2_0_0($module)
         }
     }
 
-    Configuration::updateValue('CFB_VERSION', '2.0.0');
+    Configuration::updateValue('CFB_VERSION', '2.1.0');
 
     return true;
 }

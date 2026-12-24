@@ -2,7 +2,7 @@
 <module>
     <name>cffootballbypass</name>
     <displayName><![CDATA[CF Football Bypass]]></displayName>
-    <version><![CDATA[2.1.0]]></version>
+    <version><![CDATA[2.1.1]]></version>
     <description><![CDATA[Funciona con Cloudflare para alternar entre el modo Proxy (activado/CDN) y el modo «solo DNS» (desactivado) en función de los bloques de direcciones IP de La Liga; incluye almacenamiento en caché de DNS persistente, notificaciones por correo electrónico, diagnóstico de feeds.]]></description>
     <author><![CDATA[Jose Manuel Pedraja]]></author>
     <tab><![CDATA[administration]]></tab>

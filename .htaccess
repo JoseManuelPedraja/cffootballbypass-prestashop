@@ -1,20 +1,10 @@
-# Allow cron.php access
+# Only cron.php can be opened directly
+<FilesMatch "\.php$">
+    Require all denied
+</FilesMatch>
 <Files "cron.php">
     Require all granted
 </Files>
 
-# Deny access to other PHP files
-<FilesMatch "\.php$">
-    <Files ~ "^(cron)\.php$">
-        Require all granted
-    </Files>
-    Require all denied
-</FilesMatch>
-
 # Prevent directory listing
 Options -Indexes
-
-# Allow CSS, JS, images
-<FilesMatch "\.(css|js|gif|png|jpg|jpeg|svg|woff|woff2|eot|ttf)$">
-    Require all granted
-</FilesMatch>

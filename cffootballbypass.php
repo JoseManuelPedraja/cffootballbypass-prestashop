@@ -39,7 +39,7 @@ class CfFootballBypass extends Module
         parent::__construct();
 
         $this->displayName = $this->l('CF Football Bypass');
-        $this->description = $this->l('Funciona con Cloudflare para alternar entre Proxy (activado/CDN) y «solo DNS» (desactivado) en función de los bloques de direcciones IP de La Liga.');
+        $this->description = $this->l('Switches Cloudflare between Proxy (CDN) and "DNS only" depending on the LaLiga IP blocks.');
         $this->confirmUninstall = $this->l('Are you sure you want to uninstall? All settings and logs will be removed.');
     }
 

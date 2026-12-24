@@ -14,6 +14,7 @@ PrestaShop 8 and 9 module that automatically toggles Cloudflare DNS proxy during
 ## What's new in v2.2.0
 
 - **One-click updates**: a notice on the dashboard and in the module, and an "Update now" button that downloads the release, checks its SHA-256 and installs it
+- **More languages**: the panel is also in Catalan, French, German, Italian and Portuguese
 
 ## What's new in v2.1.1
 

@@ -1,11 +1,11 @@
 ![PrestaShop](https://badgen.net/badge/PrestaShop/8.1%2B/blue)
 ![PHP](https://badgen.net/badge/PHP/8.1%2B/8892BF)
-![Ultimo Release](https://badgen.net/github/release/SurMod/cffootballbypass)
-![Licencia](https://badgen.net/github/license/SurMod/cffootballbypass)
+![Ultimo Release](https://badgen.net/github/release/JoseManuelPedraja/cffootballbypass-prestashop)
+![Licencia](https://badgen.net/github/license/JoseManuelPedraja/cffootballbypass-prestashop)
 
 # CF Football Bypass para PrestaShop
 
-Modulo de PrestaShop 8 que automatiza el cambio del proxy DNS de Cloudflare durante los bloqueos de IP de LaLiga. Cuando el feed de [hayahora.futbol](https://hayahora.futbol/) detecta bloqueo activo, el modulo cambia los registros DNS seleccionados a **DNS Only** para que tu tienda siga accesible, y restaura el modo **Proxied** cuando el bloqueo termina.
+Modulo de PrestaShop 8 y 9 que automatiza el cambio del proxy DNS de Cloudflare durante los bloqueos de IP de LaLiga. Cuando el feed de [hayahora.futbol](https://hayahora.futbol/) detecta bloqueo activo, el modulo cambia los registros DNS seleccionados a **DNS Only** para que tu tienda siga accesible, y restaura el modo **Proxied** cuando el bloqueo termina.
 
 ## Novedades en v2.1.0
 
@@ -27,7 +27,7 @@ Modulo de PrestaShop 8 que automatiza el cambio del proxy DNS de Cloudflare dura
 
 ## Instalacion
 
-1. Descarga la ultima version desde [GitHub Releases](https://github.com/SurMod/cffootballbypass/releases)
+1. Descarga la ultima version desde [GitHub Releases](https://github.com/JoseManuelPedraja/cffootballbypass-prestashop/releases)
 2. En el Back Office, ve a **Modulos > Gestor de modulos > Subir un modulo** y sube el ZIP
 3. Activa **CF Football Bypass** y configuralo en **Modulos > CF Football Bypass**
 
@@ -71,7 +71,7 @@ Si tu servidor bloquea el acceso directo a archivos del modulo, anade esto al `.
 
 ## Version Docker
 
-Hay una version standalone en Docker (sin necesidad de PrestaShop) en [SurMod/cffootballbypass-docker](https://github.com/SurMod/cffootballbypass-docker).
+Hay una version standalone en Docker (sin necesidad de PrestaShop) en [JoseManuelPedraja/cffootballbypass-docker](https://github.com/JoseManuelPedraja/cffootballbypass-docker).
 
 ## Creditos
 

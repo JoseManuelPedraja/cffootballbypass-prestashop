@@ -1,15 +1,23 @@
-![PrestaShop](https://badgen.net/badge/PrestaShop/8.1%2B/blue)
+![PrestaShop](https://badgen.net/badge/PrestaShop/8.1%20%7C%209.x/blue)
 ![PHP](https://badgen.net/badge/PHP/8.1%2B/8892BF)
-![Latest Release](https://badgen.net/github/release/SurMod/cffootballbypass)
-![License](https://badgen.net/github/license/SurMod/cffootballbypass)
-![GitHub Downloads](https://badgen.net/github/assets-dl/SurMod/cffootballbypass)
+![Latest Release](https://badgen.net/github/release/JoseManuelPedraja/cffootballbypass-prestashop)
+![License](https://badgen.net/github/license/JoseManuelPedraja/cffootballbypass-prestashop)
+![GitHub Downloads](https://badgen.net/github/assets-dl/JoseManuelPedraja/cffootballbypass-prestashop)
 ![Cloudflare](https://badgen.net/badge/Cloudflare/API%20v4/F38020)
 ![Made in Spain](https://badgen.net/badge/made%20in/Spain%20🇪🇸/red)
 ![La Liga](https://badgen.net/badge/LaLiga/Bypass/orange)
 
 # CF Football Bypass for PrestaShop
 
-PrestaShop 8 module that automatically toggles Cloudflare DNS proxy during La Liga IP blocks. When the feed at [hayahora.futbol](https://hayahora.futbol/) detects active blocking, the module switches selected DNS records to **DNS Only** so your store stays reachable, then restores **Proxied** mode once the block lifts.
+PrestaShop 8 and 9 module that automatically toggles Cloudflare DNS proxy during La Liga IP blocks. When the feed at [hayahora.futbol](https://hayahora.futbol/) detects active blocking, the module switches selected DNS records to **DNS Only** so your store stays reachable, then restores **Proxied** mode once the block lifts.
+
+## What's new in v2.1.1
+
+- **PrestaShop 9** — the operation panel works again (it used a function PrestaShop 9 removed)
+- **The proxy no longer comes back too early** — it waits until the Cloudflare IPs the domain had are no longer blocked
+- **If the feed is not available, nothing is changed** in Cloudflare
+- **Saving the settings keeps the API key** when the field is left empty
+- **Update notice** and upgrades from 1.5.x fixed
 
 ## What's new in v2.1.0
 
@@ -31,7 +39,7 @@ PrestaShop 8 module that automatically toggles Cloudflare DNS proxy during La Li
 
 ## Installation
 
-1. Download the latest release from [GitHub Releases](https://github.com/SurMod/cffootballbypass/releases)
+1. Download the latest release from [GitHub Releases](https://github.com/JoseManuelPedraja/cffootballbypass-prestashop/releases)
 2. In the Back Office, go to **Modules > Module Manager > Upload a module** and upload the ZIP
 3. Activate **CF Football Bypass** and configure it under **Modules > CF Football Bypass**
 
@@ -75,7 +83,7 @@ If your server blocks direct access to module files, add this to `.htaccess` in 
 
 ## Docker version
 
-A standalone Docker version (no PrestaShop required) is available at [SurMod/cffootballbypass-docker](https://github.com/SurMod/cffootballbypass-docker).
+A standalone Docker version (no PrestaShop required) is available at [JoseManuelPedraja/cffootballbypass-docker](https://github.com/JoseManuelPedraja/cffootballbypass-docker).
 
 ## Credits
 

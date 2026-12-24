@@ -145,7 +145,7 @@ $_MODULE['<{cffootballbypass}prestashop>cffootballbypass_51a857dff25958fa41816a7
 $_MODULE['<{cffootballbypass}prestashop>cffootballbypass_8c82daf4d9373f51b22f5cd2fd59f093'] = 'Requerido solo para autenticación con Global API Key.';
 $_MODULE['<{cffootballbypass}prestashop>cffootballbypass_a81d1275bb3095dc502d8d43c3bac0ba'] = 'API Key / Token';
 $_MODULE['<{cffootballbypass}prestashop>cffootballbypass_d18a4776d7e7912def0be99914cc0718'] = 'API Key / Token';
-$_MODULE['<{cffootballbypass}prestashop>cffootballbypass_fbcd3c283c60eaafd208460981011cb9'] = 'Global API Key o Bearer Token. Nunca se muestra en los logs.';
+$_MODULE['<{cffootballbypass}prestashop>cffootballbypass_59adbc7c87ec775474b963513e5c6b81'] = 'Global API Key o Bearer Token. Nunca se muestra en los logs. Déjalo vacío para conservar la guardada.';
 $_MODULE['<{cffootballbypass}prestashop>cffootballbypass_44a26f38c0b16522388b7b68ec1c4c79'] = 'Global API Key o Bearer Token. Nunca se muestra en los logs.';
 $_MODULE['<{cffootballbypass}prestashop>cffootballbypass_ca7086c6ed2859db76f290c9cc1ed037'] = 'Zone ID';
 $_MODULE['<{cffootballbypass}prestashop>cffootballbypass_3889596b61d5252a1a3b8ecaa6556d31'] = 'Zone ID';
